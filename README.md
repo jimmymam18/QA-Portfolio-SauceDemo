@@ -44,6 +44,34 @@ This repository contains test cases and a defect report I wrote and executed whi
 | **Actual Result** | Error message displayed: "Epic sadface: Password is required." User remained on the login page. |
 | **Status** | Pass |
 
+### TC-04: Checkout with all required fields empty
+- **Scenario:** Try to continue checkout without entering any information.
+- **Steps:**
+  1. Log in as `standard_user` / `secret_sauce`.
+  2. Add any item to the cart and open the cart.
+  3. Click **Checkout**.
+  4. Leave First Name, Last Name and Zip/Postal Code empty.
+  5. Click **Continue**.
+- **Test Data:** All three fields blank.
+- **Expected Result:** The page does not move forward. An error message appears.
+- **Actual Result:** The page stayed on the checkout information page. A red error said "First Name is required."
+- **Status:** Pass
+
+### TC-05: Checkout with only First Name filled in
+- **Scenario:** Try to continue checkout with only the First Name entered.
+- **Steps:**
+  1. Log in as `standard_user` / `secret_sauce`.
+  2. Add any item to the cart and open the cart.
+  3. Click **Checkout**.
+  4. Enter First Name only. Leave Last Name and Zip/Postal Code empty.
+  5. Click **Continue**.
+- **Test Data:** First Name = `Veasna`. Last Name and Zip blank.
+- **Expected Result:** The page does not move forward. An error message appears.
+- **Actual Result:** The page stayed on the checkout information page. A red error said "Last Name is required."
+- **Status:** Pass
+
+**Observation:** The form reports only one missing field at a time, in order (First Name, Last Name, Zip). Not a defect, but worth noting as a usability point.
+
 ---
 
 ## Defect Report
@@ -69,7 +97,7 @@ This repository contains test cases and a defect report I wrote and executed whi
 
 ## In Progress
 
-- Checkout flow test cases (required-field validation on First Name, Last Name, and Postal Code)
+- Checkout flow test cases: TC-04 and TC-05 complete; next is TC-06 (Zip/Postal Code field)
 
 ## Skills Demonstrated
 
